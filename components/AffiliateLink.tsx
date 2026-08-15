@@ -83,37 +83,3 @@ export function AffiliateLink({
     </div>
   );
 }
-    });
-  };
-
-  return (
-    <div className="linkbox">
-      <a
-        className={isLive ? 'cta' : 'cta ghost'}
-        href={href}
-        target="_blank"
-        rel={isLive ? 'sponsored noopener' : 'noopener'}
-        onClick={onClick}
-      >
-        {tool.name} を見る
-      </a>
-
-      {/* PR表記。リンクのすぐ隣。ここを消すと法令違反になります。 */}
-      <p className="prnote">
-        {isLive ? (
-          <>広告リンクです（{aff!.asp.toUpperCase()}）。ここから契約されると、当サイトに報酬が入ります。</>
-        ) : (
-          <>公式サイトへのリンクです。広告ではありません（報酬は発生しません）。</>
-        )}
-      </p>
-
-      {/* Nottaは「PCのみ対象・スマホ申込は否認」。ユーザーにとっても事故なので必ず出す。 */}
-      {isLive && aff!.pcOnly && (
-        <p className="pcwarn">
-          有料プランの申し込みは <b>PCのブラウザから</b> 行ってください。スマホアプリ内から課金すると、
-          プランの扱いが変わることがあります。
-        </p>
-      )}
-    </div>
-  );
-}
