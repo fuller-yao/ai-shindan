@@ -39,6 +39,8 @@ export type Affiliate = {
   pcOnly: boolean;
   /** ★提携審査が通ったらここにリンクを入れる。null の間はリンクを描画しない。 */
   link: string | null;
+  /** A8のインプレッション計測用1x1画像URL（任意）。リンク表示時に読み込む。 */
+  impressionPixel?: string;
 };
 
 export type Fact = { text: string; tone?: 'plain' | 'warn' | 'bad' };
@@ -104,6 +106,9 @@ export const TOOLS: Record<ToolId, Tool> = {
     facts: [
       { text: 'AIボイスレコーダー本体。買い切りなので月額はかからない' },
       { text: '対面の会議・商談・インタビュー向け。PC縛りなし' },
+      {
+        text: '販売台数世界No.1のAI議事録デバイスブランド（ユーロモニター調べ・2026年3月調査）',
+      },
       { text: '価格と付属プランは、実機を買って確認してから追記する' },
     ],
     review: '',
@@ -115,7 +120,10 @@ export const TOOLS: Record<ToolId, Tool> = {
       epc: 56.82,
       cookieDays: 90,
       pcOnly: false,
-      link: null,
+      // 提携完了（2026-08）。素材ID:003 のテキストリンク。
+      link: 'https://px.a8.net/svt/ejp?a8mat=4BA6DA+AM8B5E+5J4W+5YZ76',
+      // A8のインプレッション計測用1x1画像。リンクを表示したら一緒に読み込む。
+      impressionPixel: 'https://www13.a8.net/0.gif?a8mat=4BA6DA+AM8B5E+5J4W+5YZ76',
     },
   },
 
